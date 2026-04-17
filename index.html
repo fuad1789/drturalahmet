@@ -141,19 +141,26 @@
     </header>
 
     <div class="ba-featured" id="baFeatured">
-      <div class="ba-slider" id="baSlider">
-        <img class="ba-slider__img ba-slider__img--after"  src="" alt=""
-             data-cfg-attr="src:gallery.featured.after" />
-        <div class="ba-slider__before" id="baBefore">
-          <img class="ba-slider__img" src="" alt=""
-               data-cfg-attr="src:gallery.featured.before" />
+      <div class="ba-slider-wrap">
+        <div class="ba-slider" id="baSlider" role="slider" tabindex="0"
+             aria-label="Əvvəl və sonra müqayisə slideri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img class="ba-slider__img ba-slider__img--after"  src="" alt=""
+               data-cfg-attr="src:gallery.featured.after;alt:gallery.labels.after" draggable="false" />
+          <div class="ba-slider__before" id="baBefore">
+            <img class="ba-slider__img" src="" alt=""
+                 data-cfg-attr="src:gallery.featured.before;alt:gallery.labels.before" draggable="false" />
+          </div>
+          <div class="ba-slider__divider" id="baHandle" aria-hidden="true">
+            <div class="ba-slider__knob">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6 L5 12 L9 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 6 L19 12 L15 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
         </div>
         <span class="ba-slider__label ba-slider__label--before" data-cfg-text="gallery.labels.before">Əvvəl</span>
         <span class="ba-slider__label ba-slider__label--after"  data-cfg-text="gallery.labels.after">Sonra</span>
-        <div class="ba-slider__handle" id="baHandle" aria-hidden="true">
-          <div class="ba-slider__line"></div>
-          <div class="ba-slider__knob"><span>⇄</span></div>
-        </div>
       </div>
       <div class="ba-featured__meta">
         <h3 data-cfg-text="gallery.featured.name">—</h3>
@@ -218,11 +225,16 @@
     <div class="location__map">
       <iframe
         title="Dr. Səbinə Ağayeva · 28 May metrosu, 28 Residence, Bakı"
-        src="https://www.google.com/maps?q=28+Residence,+28+May+Baku&z=16&output=embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.8!2d49.8516!3d40.3792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s28%20Residence%20Baku!5e0!3m2!1sen!2s!4v1700000000000"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
+        allow="fullscreen"
         allowfullscreen>
       </iframe>
+      <a class="location__map-fallback" href="https://www.google.com/maps/search/?api=1&query=28+Residence+Baku" target="_blank" rel="noopener" aria-label="Google Maps-də aç">
+        <span>Google Maps-də aç</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 

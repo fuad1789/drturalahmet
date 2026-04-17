@@ -286,7 +286,9 @@
     });
   }
 
-  /* ---------------- Before/After drag slider ----------------- */
+  /* ---------------- Before/After slider — intent-aware drag ----------------
+     touch-action: pan-y lets the browser handle vertical scroll; we only
+     engage the drag once horizontal intent is clear (dx > dy + threshold). */
   function initBaSlider() {
     const slider = $('#baSlider');
     if (!slider) return;
@@ -294,54 +296,93 @@
     const handle = $('#baHandle', slider);
     if (!before || !handle) return;
 
-    let dragging = false;
-    let rect = null;
+    const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
-    const setPosition = (clientX) => {
-      if (!rect) rect = slider.getBoundingClientRect();
-      const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-      const pct = (x / rect.width) * 100;
-      const clipRight = 100 - pct;
-      before.style.setProperty('--clip-right', `${clipRight}%`);
+    let pct = 50;
+    const setPct = (p) => {
+      pct = clamp(p, 0, 100);
+      before.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      before.style.webkitClipPath = `inset(0 ${100 - pct}% 0 0)`;
       handle.style.left = `${pct}%`;
+      slider.setAttribute('aria-valuenow', String(Math.round(pct)));
+    };
+    setPct(50);
+
+    const pctFromEvent = (e) => {
+      const rect = slider.getBoundingClientRect();
+      const x = clamp(e.clientX - rect.left, 0, rect.width);
+      return (x / rect.width) * 100;
     };
 
-    const onDown = (e) => {
-      dragging = true;
-      rect = slider.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      setPosition(clientX);
-      e.preventDefault();
-    };
-    const onMove = (e) => {
-      if (!dragging) return;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      setPosition(clientX);
-    };
-    const onUp = () => { dragging = false; rect = null; };
+    const H_THRESHOLD = 5;  // horizontal px before we engage drag
+    const V_THRESHOLD = 8;  // vertical px before we release to browser scroll
 
-    slider.addEventListener('mousedown', onDown);
-    slider.addEventListener('touchstart', onDown, { passive: false });
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('touchmove', onMove, { passive: true });
-    window.addEventListener('mouseup', onUp);
-    window.addEventListener('touchend', onUp);
-    window.addEventListener('resize', () => { rect = null; });
+    let downPos = null;
+    let dragging = false;
+    let moved = false;
+    let abandoned = false;
 
-    // Initial position hint - subtle auto-wiggle
-    setTimeout(() => {
-      let pct = 50;
-      const wiggle = setInterval(() => {
-        pct = pct === 50 ? 40 : 50;
-        before.style.setProperty('--clip-right', `${100 - pct}%`);
-        handle.style.left = `${pct}%`;
-      }, 700);
-      setTimeout(() => {
-        clearInterval(wiggle);
-        before.style.setProperty('--clip-right', '50%');
-        handle.style.left = '50%';
-      }, 2000);
-    }, 700);
+    slider.addEventListener('pointerdown', (e) => {
+      // Only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      downPos = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      dragging = false;
+      moved = false;
+      abandoned = false;
+    });
+
+    slider.addEventListener('pointermove', (e) => {
+      if (!downPos || abandoned) return;
+      const dx = e.clientX - downPos.x;
+      const dy = e.clientY - downPos.y;
+      const adx = Math.abs(dx);
+      const ady = Math.abs(dy);
+
+      if (!dragging) {
+        // Vertical intent first → release so browser can scroll
+        if (ady > V_THRESHOLD && ady > adx) {
+          abandoned = true;
+          return;
+        }
+        // Horizontal intent → engage drag + capture pointer
+        if (adx > H_THRESHOLD && adx >= ady) {
+          dragging = true;
+          moved = true;
+          try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+          slider.classList.add('is-dragging');
+        }
+      }
+
+      if (dragging) {
+        setPct(pctFromEvent(e));
+        // Only preventDefault while actively dragging
+        if (e.cancelable) e.preventDefault();
+      }
+    });
+
+    const endPointer = (e) => {
+      if (!downPos) return;
+      if (dragging) {
+        try { slider.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      dragging = false;
+      moved = false;
+      abandoned = false;
+      downPos = null;
+      slider.classList.remove('is-dragging');
+    };
+    slider.addEventListener('pointerup', endPointer);
+    slider.addEventListener('pointercancel', endPointer);
+    slider.addEventListener('lostpointercapture', endPointer);
+
+    // Keyboard accessibility
+    slider.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 10 : 2;
+      if (e.key === 'ArrowLeft')       { setPct(pct - step); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { setPct(pct + step); e.preventDefault(); }
+      else if (e.key === 'Home')       { setPct(0);          e.preventDefault(); }
+      else if (e.key === 'End')        { setPct(100);        e.preventDefault(); }
+    });
   }
 
   /* ---------------- Nav scroll + mobile menu ----------------- */
@@ -355,11 +396,17 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    const html = document.documentElement;
+    const setLocked = (locked) => {
+      html.classList.toggle('nav-locked', locked);
+    };
+
     const burger = $('#navBurger', nav);
     if (burger) {
       burger.addEventListener('click', () => {
         const open = nav.classList.toggle('is-open');
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        setLocked(open);
       });
     }
 
@@ -368,7 +415,17 @@
       a.addEventListener('click', () => {
         nav.classList.remove('is-open');
         if (burger) burger.setAttribute('aria-expanded', 'false');
+        setLocked(false);
       });
+    });
+
+    // Close mobile menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        if (burger) burger.setAttribute('aria-expanded', 'false');
+        setLocked(false);
+      }
     });
   }
 
@@ -427,6 +484,44 @@
     });
   }
 
+  /* ---------------- Move before/after slider to hero on mobile ----- */
+  function initMobileHeroSlider() {
+    const slider  = $('.ba-featured');
+    const hero    = $('.hero');
+    const results = $('.results');
+    const heroMedia = $('.hero__media');
+    if (!slider || !hero || !results) return;
+
+    const mq = matchMedia('(max-width: 640px)');
+
+    const apply = () => {
+      const isMobile = mq.matches;
+      if (isMobile && slider.parentElement !== hero) {
+        // Move slider into hero, just before the hidden portrait figure
+        hero.insertBefore(slider, heroMedia || null);
+        hero.classList.add('hero--has-slider');
+      } else if (!isMobile && slider.parentElement !== results) {
+        // Return slider to results, after the section head
+        const head = results.querySelector('.section-head');
+        if (head) head.insertAdjacentElement('afterend', slider);
+        else results.insertBefore(slider, results.firstChild);
+        hero.classList.remove('hero--has-slider');
+      }
+    };
+
+    apply();
+
+    // Debounced resize handler
+    let t;
+    const onResize = () => {
+      clearTimeout(t);
+      t = setTimeout(apply, 120);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onResize);
+    else mq.addListener(onResize);
+    window.addEventListener('resize', onResize);
+  }
+
   function boot() {
     applyTheme();
     renderAll();
@@ -436,6 +531,7 @@
     initReveal();
     initSmoothScroll();
     initBaSlider();
+    initMobileHeroSlider();
   }
 
   if (document.readyState === 'loading') {
