@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-cfg-text="meta.title">Dr. Səbinə Ağayeva · Estetik Kosmetologiya · Bakı</title>
+  <meta name="description" content="Dr. Səbinə Ağayeva — Bakıda 10+ illik təcrübəli estetik kosmetoloq. Çənə konturu, hialuron filler, botulinum. 28 May metrosu yanında, 28 Residence." data-cfg-attr="content:meta.description" />
+  <meta name="theme-color" content="#C65D3C" data-cfg-attr="content:meta.themeColor" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+
+  <!-- Open Graph (WhatsApp, Instagram, Facebook preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. Səbinə Ağayeva · Estetik Kosmetologiya · Bakı" />
+  <meta property="og:description" content="Çənə konturu uzmanlığı · Hialuron filler · Botulinum terapiyası. 10+ illik təcrübə, sertifikatlı məhsullar. İlk konsultasiya pulsuzdur." />
+  <meta property="og:image" content="images/sabine.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:locale" content="az_AZ" />
+  <meta property="og:site_name" content="Dr. Səbinə Ağayeva" />
+
+  <!-- Twitter/X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dr. Səbinə Ağayeva · Estetik Kosmetologiya" />
+  <meta name="twitter:description" content="Çənə konturu uzmanlığı · 28 May metrosu, Bakı. İlk konsultasiya pulsuzdur." />
+  <meta name="twitter:image" content="images/sabine.jpg" />
+
+  <!-- Outfit (modern geometric sans) + Instrument Serif (modern display serif with gorgeous italic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand" aria-label="Ana səhifə">
+        <span class="nav__wordmark" data-cfg-text="brand.name">Bloom</span>
+        <span class="nav__dot" aria-hidden="true">.</span>
+      </a>
+
+      <ul class="nav__links" data-render="navLinks"></ul>
+
+      <div class="nav__right">
+        <a href="#" class="nav__cta" data-cfg-wa>
+          <span data-cfg-text="nav.cta">Randevu al</span>
+          <span class="nav__cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav__menu" id="navMenu">
+      <ul data-render="navLinksMobile"></ul>
+      <div class="nav__menu-foot">
+        <a href="#" class="nav__cta nav__cta--wide" data-cfg-wa>
+          <span data-cfg-text="nav.cta">Randevu al</span>
+          <span class="nav__cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="top">
+    <div class="hero__copy">
+      <span class="eyebrow" data-cfg-text="hero.eyebrow">Estetik · Bakı</span>
+      <h1 class="hero__title" data-render="heroTitle"></h1>
+      <p class="hero__lede" data-cfg-html="hero.lede">lede</p>
+      <div class="hero__actions">
+        <a href="#" class="btn btn--solid" data-cfg-wa>
+          <span data-cfg-text="hero.ctaPrimary">Konsultasiya</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#services" class="btn btn--ghost">
+          <span data-cfg-text="hero.ctaGhost">Xidmətlər</span>
+        </a>
+      </div>
+      <ul class="hero__stats" data-render="heroStats"></ul>
+    </div>
+
+    <figure class="hero__media">
+      <div class="hero__photo">
+        <img src="" alt=""
+             data-cfg-attr="src:hero.image;alt:hero.imageAlt" />
+      </div>
+      <a class="hero__badge" href="https://www.instagram.com/dr.cosmetolog.sabi/" target="_blank" rel="noopener" aria-label="Instagram səhifəsi">
+        <svg class="hero__badge-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>
+        </svg>
+        <span class="hero__badge-text">
+          <strong>@dr.cosmetolog.sabi</strong>
+          <small>Instagram</small>
+        </span>
+        <span class="hero__badge-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="hero__deco hero__deco--1" aria-hidden="true"></div>
+      <div class="hero__deco hero__deco--2" aria-hidden="true"></div>
+    </figure>
+  </header>
+
+  <!-- ===== MANIFESTO ===== -->
+  <section class="manifesto">
+    <span class="eyebrow eyebrow--center" data-cfg-text="manifesto.kicker">Fəlsəfə</span>
+    <p class="manifesto__body" data-cfg-html="manifesto.body"></p>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <header class="section-head">
+      <div>
+        <span class="eyebrow" data-cfg-text="services.kicker">Xidmətlər</span>
+        <h2 class="section-title" data-cfg-text="services.title">Xidmətlər</h2>
+      </div>
+      <p class="section-lede" data-cfg-text="services.lede">lede</p>
+    </header>
+
+    <ol class="service-grid" data-render="services"></ol>
+  </section>
+
+  <!-- ===== GALLERY: drag before/after + mini grid ===== -->
+  <section class="results" id="results">
+    <header class="section-head">
+      <div>
+        <span class="eyebrow" data-cfg-text="gallery.kicker">Nəticələr</span>
+        <h2 class="section-title" data-cfg-text="gallery.title">Nəticələr</h2>
+      </div>
+      <p class="section-lede" data-cfg-text="gallery.lede">lede</p>
+    </header>
+
+    <div class="ba-featured" id="baFeatured">
+      <div class="ba-slider" id="baSlider">
+        <img class="ba-slider__img ba-slider__img--after"  src="" alt=""
+             data-cfg-attr="src:gallery.featured.after" />
+        <div class="ba-slider__before" id="baBefore">
+          <img class="ba-slider__img" src="" alt=""
+               data-cfg-attr="src:gallery.featured.before" />
+        </div>
+        <span class="ba-slider__label ba-slider__label--before" data-cfg-text="gallery.labels.before">Əvvəl</span>
+        <span class="ba-slider__label ba-slider__label--after"  data-cfg-text="gallery.labels.after">Sonra</span>
+        <div class="ba-slider__handle" id="baHandle" aria-hidden="true">
+          <div class="ba-slider__line"></div>
+          <div class="ba-slider__knob"><span>⇄</span></div>
+        </div>
+      </div>
+      <div class="ba-featured__meta">
+        <h3 data-cfg-text="gallery.featured.name">—</h3>
+        <p data-cfg-text="gallery.featured.meta">—</p>
+      </div>
+    </div>
+
+    <div class="ba-grid" data-render="galleryMini"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="about__media">
+      <img src="" alt="" data-cfg-attr="src:about.image;alt:about.imageAlt" />
+      <div class="about__badge">
+        <span class="about__badge-n">10+</span>
+        <span class="about__badge-t">il təcrübə</span>
+      </div>
+    </div>
+    <div class="about__copy">
+      <span class="eyebrow" data-cfg-text="about.kicker">Haqqımda</span>
+      <h2 class="about__title" data-cfg-html="about.title">Mən</h2>
+      <div class="about__paras" data-render="aboutParagraphs"></div>
+      <blockquote class="about__quote" data-cfg-text="about.quote">quote</blockquote>
+      <dl class="about__facts" data-render="aboutFacts"></dl>
+    </div>
+  </section>
+
+  <!-- ===== CTA BLOCK ===== -->
+  <section class="ctablock">
+    <div class="ctablock__inner">
+      <span class="eyebrow eyebrow--light" data-cfg-text="cta.kicker">Növbəti addım</span>
+      <h2 class="ctablock__title" data-cfg-text="cta.title">Hazırsansa?</h2>
+      <p class="ctablock__lede" data-cfg-text="cta.lede">lede</p>
+      <a href="#" class="btn btn--ghost-light btn--xl" data-cfg-wa="cta.message">
+        <span data-cfg-text="cta.button">WhatsApp</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="ctablock__side">
+        <span data-cfg-text="cta.sidenote">və ya zəng: </span>
+        <a href="#" data-cfg-attr="href:__tel__" data-cfg-text="contact.phoneDisplay">—</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION (Google Maps) ===== -->
+  <section class="location" id="location">
+    <div class="location__head">
+      <span class="eyebrow">Ünvan</span>
+      <h2 class="location__title">28 May metrosu, 2-ci çıxış. <em>28 Residence.</em></h2>
+      <p class="location__lede">
+        Metro çıxışından <em>1 dəqiqəlik</em> məsafədə, mərkəzi lokasiya.
+      </p>
+      <p class="location__note">
+        <strong>Qeyd:</strong> qəbul yalnız əvvəlcədən təyin olunmuş randevu ilə həyata keçirilir.
+      </p>
+      <a class="location__directions" href="https://www.google.com/maps/search/?api=1&query=28+Residence+Baku" target="_blank" rel="noopener">
+        Yolu göstər
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="location__map">
+      <iframe
+        title="Dr. Səbinə Ağayeva · 28 May metrosu, 28 Residence, Bakı"
+        src="https://www.google.com/maps?q=28+Residence,+28+May+Baku&z=16&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <header class="section-head section-head--center">
+      <div>
+        <span class="eyebrow eyebrow--center" data-cfg-text="faq.kicker">FAQ</span>
+        <h2 class="section-title section-title--center" data-cfg-text="faq.title">FAQ</h2>
+      </div>
+    </header>
+    <div class="faq__list" data-render="faq"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <a href="#top" class="footer__brand">
+          <span class="nav__name" data-cfg-text="brand.fullName">Bloom</span>
+        </a>
+        <p class="footer__tagline" data-cfg-text="footer.tagline">tagline</p>
+      </div>
+
+      <div>
+        <span class="footer__label">Əlaqə</span>
+        <ul class="footer__links">
+          <li><a href="#" data-cfg-wa>WhatsApp</a></li>
+          <li><a href="#" data-cfg-attr="href:__tel__" data-cfg-text="contact.phoneDisplay">Zəng</a></li>
+          <li><a href="https://www.instagram.com/dr.cosmetolog.sabi/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="footer__label">Ünvan</span>
+        <p>
+          <span data-cfg-text="contact.addressLine1">—</span><br/>
+          <span data-cfg-text="contact.addressLine2">—</span>
+        </p>
+      </div>
+
+      <div>
+        <span class="footer__label">Sosial</span>
+        <ul class="footer__links" data-render="socials"></ul>
+      </div>
+    </div>
+
+    <div class="footer__base">
+      <span data-cfg-text="footer.copyright">©</span>
+      <span data-cfg-text="footer.credits">—</span>
+    </div>
+  </footer>
+
+  <!-- ===== STICKY WHATSAPP FLOATING BUTTON (shows after scroll) ===== -->
+  <a href="#" class="sticky-wa" id="stickyCta" data-cfg-wa aria-label="WhatsApp ilə yaz">
+    <svg class="sticky-wa__icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M16.004 2.667c-7.364 0-13.333 5.97-13.333 13.334 0 2.346.615 4.636 1.78 6.66l-1.892 6.905 7.067-1.855a13.263 13.263 0 0 0 6.374 1.623h.005c7.36 0 13.33-5.97 13.33-13.333 0-3.56-1.386-6.908-3.903-9.428a13.258 13.258 0 0 0-9.428-3.906zm0 24.32h-.004a11.05 11.05 0 0 1-5.634-1.544l-.403-.24-4.19 1.1 1.12-4.084-.263-.419a11.029 11.029 0 0 1-1.686-5.897c0-6.11 4.97-11.08 11.08-11.08 2.96 0 5.74 1.154 7.834 3.247a11.01 11.01 0 0 1 3.248 7.837c-.004 6.11-4.974 11.08-11.082 11.08zm6.075-8.301c-.333-.166-1.97-.971-2.274-1.082-.306-.112-.528-.167-.751.167-.222.334-.862 1.081-1.057 1.303-.195.223-.389.25-.722.084-.333-.167-1.407-.518-2.68-1.653-.99-.884-1.659-1.977-1.853-2.311-.195-.334-.021-.515.146-.68.15-.15.333-.39.5-.584.167-.194.222-.334.333-.556.111-.222.055-.417-.028-.584-.084-.167-.751-1.81-1.029-2.476-.27-.651-.545-.562-.751-.573-.194-.01-.417-.01-.64-.01s-.584.084-.89.417c-.306.334-1.168 1.14-1.168 2.784 0 1.644 1.196 3.23 1.363 3.453.166.222 2.354 3.595 5.704 5.04.798.344 1.42.549 1.905.704.8.254 1.529.218 2.105.132.642-.096 1.97-.805 2.249-1.583.278-.778.278-1.445.194-1.583-.083-.139-.306-.222-.639-.39z"/>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
