@@ -80,6 +80,7 @@
     const stats = CFG.hero?.stats || [];
     el.innerHTML = stats.map((s) => `
       <li class="hero__stat">
+        ${s.img ? `<span class="hero__stat-circle"><img src="${s.img}" alt="${s.alt || ''}" loading="lazy" /></span>` : ''}
         <span class="hero__stat-n">${s.n}</span>
         <span class="hero__stat-label">${s.label}</span>
       </li>
@@ -132,6 +133,34 @@
     const labels = CFG.gallery?.labels || { before: 'Əvvəl', after: 'Sonra' };
 
     el.innerHTML = items.map((g) => {
+      // Instagram reel / post — custom cover card (opens Instagram in new tab)
+      if (g.url) {
+        const cover = g.cover || '';
+        return `
+          <a class="ba-mini ba-mini--reel reveal"
+             href="${g.url}"
+             target="_blank"
+             rel="noopener"
+             aria-label="Instagram-da izlə">
+            <div class="ba-mini__reel">
+              <img src="${cover}" alt="Instagram reel" loading="lazy" />
+              <span class="ba-mini__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+              <span class="ba-mini__ig-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                Instagram
+              </span>
+            </div>
+          </a>
+        `;
+      }
       // Combined image mode (single file with before+after inside)
       if (g.image) {
         return `
